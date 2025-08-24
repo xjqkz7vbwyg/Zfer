@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ملاحدة هذا العصر - منصة النقاشات الدينية</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a0829 25%, #2d1b47 50%, #4a1a5c 75%, #0f0f23 100%);
+            min-height: 100vh;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+            background: linear-gradient(45deg, rgba(255,0,150,0.3), rgba(0,150,255,0.3));
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(255,0,150,0.3);
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        h1 {
+            font-size: 3.5em;
+            background: linear-gradient(45deg, #ff0096, #00d4ff, #ff0096);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 3s ease-in-out infinite;
+            text-shadow: 0 0 20px rgba(255,0,150,0.5);
+            margin-bottom: 20px;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .center-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(45deg, #ff0096, #00d4ff);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-size: 1.3em;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(255,0,150,0.4);
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .center-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 25px rgba(255,0,150,0.6);
+        }
+
+        .content {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+
+        .topic-section {
+            margin: 30px 0;
+            padding: 25px;
+            background: linear-gradient(135deg, rgba(255,0,150,0.1), rgba(0,150,255,0.1));
+            border-radius: 15px;
+            border-left: 5px solid #ff0096;
+        }
+
+        .topic-section h3 {
+            color: #00d4ff;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(0,212,255,0.5);
+        }
+
+        .topic-section p {
+            line-height: 1.8;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+        }
+
+        .zephyr-button {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 20px 50px;
+            background: linear-gradient(45deg, #0066ff, #ff0096);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-size: 1.5em;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255,0,150,0.5);
+            animation: zephyrGlow 0.1s infinite;
+            z-index: 1000;
+        }
+
+        @keyframes zephyrGlow {
+            0% { 
+                background: linear-gradient(45deg, #0066ff, #ff0096);
+                box-shadow: 0 10px 30px rgba(255,0,150,0.5), 0 0 50px rgba(0,102,255,0.7);
+            }
+            50% { 
+                background: linear-gradient(45deg, #ff0096, #0066ff);
+                box-shadow: 0 10px 30px rgba(0,102,255,0.5), 0 0 50px rgba(255,0,150,0.7);
+            }
+            100% { 
+                background: linear-gradient(45deg, #0066ff, #ff0096);
+                box-shadow: 0 10px 30px rgba(255,0,150,0.5), 0 0 50px rgba(0,102,255,0.7);
+            }
+        }
+
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-element {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: linear-gradient(45deg, #ff0096, #00d4ff);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .highlight {
+            background: linear-gradient(45deg, #ff0096, #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="floating-elements"></div>
+    
+    <div class="container">
+        <header>
+            <h1>ملاحدة هذا العصر 🌟</h1>
+            <p style="font-size: 1.2em; margin-bottom: 30px;">منصة النقاشات الدينية والفكرية المعاصرة 🔥</p>
+            <a href="https://t.me/gfdhbttdmf" target="_blank" class="center-button">ملاحدة هذا العصر محادثة ⚡</a>
+        </header>
+
+        <div class="content">
+            <div class="topic-section">
+                <h3>🕌 النقاشات الإسلامية المعاصرة</h3>
+                <p>مرحباً بكم في عالم النقاشات الدينية العميقة! 🎭 هنا نستكشف أعماق الفكر الإسلامي المعاصر ونناقش القضايا الشائكة التي تواجه المسلمين في هذا العصر. من التفسيرات المعاصرة للقرآن الكريم 📖 إلى مواجهة تحديات العلمانية والحداثة 🌐، نقدم منصة للحوار البناء والنقد الهادف. تعالوا لنخوض معاً في بحر المعرفة ونستكشف الإجابات على الأسئلة الوجودية الكبرى! ✨</p>
+                <p>نناقش هنا <span class="highlight">الشبهات المعاصرة</span> 🔍 ونقدم الردود العلمية والمنطقية عليها، كما نتطرق إلى موضوع الإلحاد وأسبابه النفسية والاجتماعية 🧠. هدفنا ليس الهجوم بل الفهم والحوار المثمر الذي يقود إلى الحقيقة! 🎯</p>
+            </div>
+
+            <div class="topic-section">
+                <h3>✝️ الحوارات المسيحية الإسلامية</h3>
+                <p>في هذا القسم نفتح باب الحوار الحضاري بين الإسلام والمسيحية! 🤝 نناقش نقاط الالتقاء والاختلاف، ونستكشف الأسئلة اللاهوتية المعقدة مثل طبيعة الألوهية، والنبوة، والكتب المقدسة 📚. حواراتنا تتسم بالاحترام المتبادل والبحث عن الحقيقة بعيداً عن التعصب الأعمى 🕊️.</p>
+                <p>نتناول قضايا مثل <span class="highlight">الثالوث المقدس</span> والصلب والفداء، ونقارنها مع المفهوم الإسلامي للتوحيد 🌙. كما نناقش تحريف الكتاب المقدس وأدلة نبوة محمد ﷺ في الأناجيل 📜. هدفنا الوصول للحقيقة عبر المنطق والأدلة! 💎</p>
+            </div>
+
+            <div class="topic-section">
+                <h3>🔬 العلم والإيمان في عصر التكنولوجيا</h3>
+                <p>كيف يتعامل الإيمان مع التطورات العلمية الحديثة؟ 🚀 هذا هو محور نقاشاتنا في هذا القسم المثير! نستكشف التوافق بين النصوص الدينية والاكتشافات العلمية الحديثة 🔬، من نظرية التطور إلى فيزياء الكوانتم ومن علم الكونيات إلى البيولوجيا الجزيئية 🧬.</p>
+                <p>نناقش الإعجاز العلمي في القرآن والسنة 🌟، ونرد على الشبهات التي يثيرها <span class="highlight">الملحدون الجدد</span> حول تناقض العلم مع الدين 🎪. كما نتطرق إلى فلسفة العلم وحدودها، وندحض الادعاءات المادية التي تنكر وجود الخالق سبحانه وتعالى! ⚡</p>
+            </div>
+
+            <div class="topic-section">
+                <h3>🧠 الفلسفة والوجودية الدينية</h3>
+                <p>ادخلوا معنا إلى عالم الفلسفة الدينية العميق! 🌊 هنا نناقش الأسئلة الوجودية الكبرى: لماذا نحن موجودون؟ ما هو المعنى من الحياة؟ هل هناك إله؟ 🤔 نستكشف البراهين الفلسفية على وجود الله من برهان الحدوث إلى برهان النظم 🎯.</p>
+                <p>نتناول <span class="highlight">مشكلة الشر</span> وكيف يتعامل الإسلام معها، وندرس الفلسفة الإسلامية العريقة من الغزالي إلى ابن تيمية ومن الفارابي إلى ابن رشد 📖. كما نناقش الفلسفات المعاصرة ونقدها من منظور إسلامي أصيل! ✨</p>
+            </div>
+
+            <div class="topic-section">
+                <h3>🗣️ تفكيك شبهات الملحدين المعاصرين</h3>
+                <p>هذا القسم مخصص لمواجهة التيارات الإلحادية المعاصرة بالأدلة والبراهين! ⚔️ نحلل كتابات الملحدين الجدد أمثال ريتشارد دوكينز وسام هاريس 📚، ونفكك حججهم واحدة تلو الأخرى بالمنطق والعلم الصحيح 🔍.</p>
+                <p>نناقش <span class="highlight">الأخلاق بدون إله</span> وتناقضاتها، ونبين كيف أن الإلحاد يقود إلى العدمية واللامعنى 🌑. كما نستعرض قصص العودة إلى الإيمان لعلماء ومفكرين كانوا ملحدين! نهدف إلى إنقاذ الشباب من براثن الشك والإلحاد 🦅!</p>
+            </div>
+
+            <div class="topic-section">
+                <h3>🌍 الأديان المقارنة والحوار الحضاري</h3>
+                <p>رحلة استكشافية عبر الأديان والمعتقدات المختلفة! 🗺️ نقارن بين الإسلام والأديان الأخرى من البوذية والهندوسية إلى اليهودية والمسيحية 🕉️. هدفنا إبراز عظمة الإسلام وشموليته مقارنة بالأديان الأخرى 🌟.</p>
+                <p>نستكشف تاريخ الأديان وتطورها، ونناقش <span class="highlight">نقاط الضعف</span> في الأديان الأخرى مع احترام أتباعها 🤝. كما نبين كيف أن الإسلام هو الدين الوحيد الذي لم يحرف وما زال محفوظاً بالقرآن الكريم والسنة النبوية الصحيحة! 📿</p>
+            </div>
+
+            <div class="topic-section">
+                <h3>💫 منتدى الأسئلة المفتوحة</h3>
+                <p>هل لديك سؤال يحيرك؟ 🤷‍♂️ هل تواجه شبهة لا تجد لها جواباً؟ تفضل بطرح أسئلتك هنا! 💬 مجتمعنا من العلماء والمفكرين والدعاة المتخصصين مستعد للإجابة على كل استفساراتك بالأدلة والبراهين الشرعية والعقلية 🎓.</p>
+                <p>من <span class="highlight">القضايا الفقهية المعاصرة</span> إلى الشبهات الفكرية، ومن أسئلة العقيدة إلى التحديات الحياتية 🌊. لا تتردد في السؤال مهما كان الموضوع معقداً أو حساساً! نحن هنا لنساعدك في رحلتك نحو اليقين والإيمان الراسخ! 🚀</p>
+            </div>
+
+            <div class="topic-section" style="text-align: center; padding: 40px; background: linear-gradient(135deg, rgba(255,0,150,0.2), rgba(0,150,255,0.2));">
+                <h3>🔥 انضم إلى مجتمعنا المتنامي</h3>
+                <p>أكثر من <span class="highlight">100,000 عضو</span> من المفكرين والباحثين والطلاب 👥! نحن نبني جيل واعي قادر على مواجهة تحديات العصر بالعلم والإيمان 💪. شارك في نقاشاتنا الحية واكتسب المعرفة من خبراء متخصصين 🎯!</p>
+                <p>مناقشات يومية 📅، ورش عمل أسبوعية 🛠️، ومحاضرات شهرية لكبار العلماء والدعاة 🎤. كن جزءاً من التغيير الإيجابي في الأمة! 🌟</p>
+            </div>
+        </div>
+    </div>
+
+    <button class="zephyr-button" onclick="alert('مرحباً بك في زفير العاصفة! 🌪️⚡')">زفير العاصفة 🌪️</button>
+
+    <script>
+        // Create animated stars
+        function createStars() {
+            const starsContainer = document.querySelector('.stars');
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 2 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Create floating elements
+        function createFloatingElements() {
+            const container = document.querySelector('.floating-elements');
+            setInterval(() => {
+                const element = document.createElement('div');
+                element.className = 'floating-element';
+                element.style.left = Math.random() * 100 + '%';
+                element.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                container.appendChild(element);
+                
+                setTimeout(() => {
+                    element.remove();
+                }, 20000);
+            }, 3000);
+        }
+
+        // Initialize animations
+        window.addEventListener('load', () => {
+            createStars();
+            createFloatingElements();
+        });
+
+        // Add smooth scrolling and telegram link
+        document.querySelector('.center-button').addEventListener('click', (e) => {
+            // Let the browser handle the telegram link naturally
+        });
+
+        // Add interactive effects
+        document.addEventListener('mousemove', (e) => {
+            const mouseX = e.clientX / window.innerWidth;
+            const mouseY = e.clientY / window.innerHeight;
+            
+            document.body.style.background = `linear-gradient(${mouseX * 360}deg, #0f0f23 0%, #1a0829 25%, #2d1b47 50%, #4a1a5c 75%, #0f0f23 100%)`;
+        });
+    </script>
+</body>
+</html>
